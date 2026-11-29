@@ -12,7 +12,8 @@
 
 [中文](./README.md) | **English**
 
-A chat table float-window plugin for the DeepSeek Harness (dsh) Web GUI.
+A chat table float-window plugin for the DeepSeek Harness (dsh) chat GUI — works in both the Desktop
+app and dsh web (they share the same Web GUI stack).
 
 Markdown tables the model outputs in chat are often **very long (many rows) or very wide (horizontal overflow)**,
 and can't be read in one pass within the conversation flow: you have to scroll the chat up and down and drag
@@ -75,20 +76,20 @@ No configuration required — install and use:
 
 ```powershell
 # npm (recommended)
-dsh plugin --profile web add dsh-plugin-table-zoom
+dsh plugin --profile <your-profile> add dsh-plugin-table-zoom
 # or GitHub
-dsh plugin --profile web add github:Pasumao/dsh-plugin-table-zoom
+dsh plugin --profile <your-profile> add github:Pasumao/dsh-plugin-table-zoom
 ```
 
-After installing, restart `dsh web` (the launcher brings it back up) and refresh the browser. The package
-ships with its own `cordis.patch.yml` mount line, which `dsh plugin add` applies automatically — no manual
-config edits needed.
+After installing, restart dsh (in the Desktop app, just restart the app; for other setups, restart the dsh process)
+and reload the page. The package ships with its own `cordis.patch.yml` mount line, which `dsh plugin add`
+applies automatically — no manual config edits needed.
 
 Manual mounting (fallback, for when `dsh plugin add` is unavailable) — this is a pure client-side plugin
-and must be mounted as a bundle into dsh's web profile (same mechanism as dsh-notify /
+and must be mounted as a bundle into a dsh profile (same mechanism as dsh-notify /
 dsh-plugin-image-tools):
 
-1. Install the dependency (in the profile directory, e.g. `~/.dsh/profiles/web`):
+1. Install the dependency (in the profile directory, e.g. `~/.dsh/profiles/<profile>`):
 
    ```bash
    npm install dsh-plugin-table-zoom
@@ -110,7 +111,7 @@ dsh-plugin-image-tools):
    ```
 
 3. Run `pnpm install` (or `npm install`) in the profile directory;
-4. **Restart `dsh web`** (the launcher brings it back up) so the new plugin enters the browser bundle.
+4. **Restart dsh** (restart the Desktop app) so the new plugin enters the client bundle.
 
 Install from source (local development / debugging):
 
@@ -145,7 +146,7 @@ npm run pack         # pack the plugin
 
 ## Compatibility
 
-- Target: DeepSeek Harness Web GUI (dsh web); adapts to skins and theme CSS variables;
+- Target: the DeepSeek Harness chat GUI (the Desktop app and dsh web share the same Web GUI stack); adapts to skins and theme CSS variables;
 - Requires browser `MutationObserver` / `requestAnimationFrame`; auto-disables without a DOM environment;
 - Does not affect other plugins: only tables inside `tableScroll` containers are matched, and tables inside
   float windows and the image-tools lightbox are skipped;
@@ -163,13 +164,13 @@ together:
 
 | Plugin (npm) | GitHub | Description |
 |---|---|---|
-| [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-notify) | Native Windows notifications + system tray |
-| [dsh-plugin-choice-refresh](https://www.npmjs.com/package/dsh-plugin-choice-refresh) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-choice-refresh) | Choice enhancements: regenerate options / more options |
+| [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-notify) | Native Windows notifications |
 | [dsh-plugin-dev-kb](https://www.npmjs.com/package/dsh-plugin-dev-kb) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-dev-kb) | Plugin-development knowledge base (full official-docs mirror + skill) |
 | [dsh-plugin-image-tools](https://www.npmjs.com/package/dsh-plugin-image-tools) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-image-tools) | Image choice cards + inline images in replies + image intake for blind models |
-| [dsh-plugin-workbench](https://www.npmjs.com/package/dsh-plugin-workbench) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-workbench) | VS Code-style file explorer + editable preview |
 | [dsh-plugin-windows-guard](https://www.npmjs.com/package/dsh-plugin-windows-guard) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-windows-guard) | Windows pitfall protection: guideline skills + mojibake detection / dangerous-write blocking / encoding diagnosis & repair |
 | [dsh-plugin-context-trim](https://www.npmjs.com/package/dsh-plugin-context-trim) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-context-trim) | Per-session injection gate: trim skills / tools / prompt sections per session |
+| [dsh-plugin-future-session](https://www.npmjs.com/package/dsh-plugin-future-session) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-future-session) | Real/future sessions: tool calls are executed by a future session inheriting the full context; the main context keeps only "one call + one conclusion" |
+| [dsh-plugin-agentos](https://www.npmjs.com/package/dsh-plugin-agentos) | [GitHub repo](https://github.com/Pasumao/dsh-plugin-agentos) | Agent OS scheduling gateway: concurrency / queues / retries / graceful shutdown + mixed-channel smart scheduling |
 
 > The rest of the series: [Pasumao · dsh plugins](https://github.com/Pasumao); if you find these useful,
 > a ⭐ on GitHub is appreciated.

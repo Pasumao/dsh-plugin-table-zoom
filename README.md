@@ -12,7 +12,7 @@
 
 [**中文**](./README.md) | [English](./README.en.md)
 
-DeepSeek Harness (dsh) Web GUI 聊天表格浮窗插件。
+DeepSeek Harness (dsh) 聊天表格浮窗插件——Desktop 桌面客户端与 dsh web（同一 Web GUI 栈）通用。
 
 聊天里模型输出的 markdown 表格经常**很长（行数多）或很宽（横向溢出）**，
 在对话流里一次看不完：要上下滚动聊天、左右拖动才能看完。本插件在长表上方
@@ -66,19 +66,18 @@ DeepSeek Harness (dsh) Web GUI 聊天表格浮窗插件。
 
 ```powershell
 # npm（推荐）
-dsh plugin --profile web add dsh-plugin-table-zoom
+dsh plugin --profile <你的 profile> add dsh-plugin-table-zoom
 # 或 GitHub
-dsh plugin --profile web add github:Pasumao/dsh-plugin-table-zoom
+dsh plugin --profile <你的 profile> add github:Pasumao/dsh-plugin-table-zoom
 ```
 
-装完重启 `dsh web`（launcher 重新拉起）并刷新浏览器。包自带 `cordis.patch.yml`
-挂载行，`dsh plugin add` 会自动应用，无需手动改配置。
+装完重启 dsh（Desktop 桌面客户端重启应用即可；其余组合重启 dsh 进程）并刷新
+页面。包自带 `cordis.patch.yml` 挂载行，`dsh plugin add` 会自动应用，无需手动改配置。
 
 手动挂载（备选，无法使用 `dsh plugin add` 时）——本插件是纯客户端插件，
-需作为 bundle 挂载进 dsh 的 Web profile（与 dsh-notify / dsh-plugin-image-tools
-同款机制）：
+需作为 bundle 挂载进 dsh profile（与 dsh-notify / dsh-plugin-image-tools 同款机制）：
 
-1. 安装依赖（在 profile 目录，例如 `~/.dsh/profiles/web`）：
+1. 安装依赖（在 profile 目录，例如 `~/.dsh/profiles/<profile>`）：
 
    ```bash
    npm install dsh-plugin-table-zoom
@@ -100,7 +99,7 @@ dsh plugin --profile web add github:Pasumao/dsh-plugin-table-zoom
    ```
 
 3. 在 profile 目录执行 `pnpm install`（或 `npm install`）；
-4. **重启 `dsh web`**（launcher 重新拉起），新插件才会进入浏览器 bundle。
+4. **重启 dsh**（Desktop 重启应用），新插件才会进入客户端 bundle。
 
 源码安装（本地开发 / 调试）：
 
@@ -135,7 +134,7 @@ npm run pack         # 打包
 
 ## 兼容性
 
-- 目标：DeepSeek Harness Web GUI（dsh web），皮肤与主题 CSS 变量自适应；
+- 目标：DeepSeek Harness 聊天 GUI（Desktop 桌面客户端与 dsh web 同一 Web GUI 栈），皮肤与主题 CSS 变量自适应；
 - 依赖浏览器 `MutationObserver` / `requestAnimationFrame`，无 DOM 环境自动禁用；
 - 不影响其他插件：只认 `tableScroll` 容器内的表格，跳过浮窗与 image-tools
   lightbox 内的表格；
@@ -152,12 +151,12 @@ npm run pack         # 打包
 | 插件（npm） | GitHub | 说明 |
 |---|---|---|
 | [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-notify) | Windows 原生通知  |
-| [dsh-plugin-choice-refresh](https://www.npmjs.com/package/dsh-plugin-choice-refresh) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-choice-refresh) | 选择增强：重新生成选项 / 更多选项 |
 | [dsh-plugin-dev-kb](https://www.npmjs.com/package/dsh-plugin-dev-kb) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-dev-kb) | 插件开发知识库（官方文档完整镜像 + 技能） |
 | [dsh-plugin-image-tools](https://www.npmjs.com/package/dsh-plugin-image-tools) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-image-tools) | 图片选择卡 + 回复内嵌图片 + 盲模型收图 |
 | [dsh-plugin-windows-guard](https://www.npmjs.com/package/dsh-plugin-windows-guard) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-windows-guard) | Windows 环境防坑：守则技能 + 乱码检测 / 危险写拦截 / 编码诊断修复 |
 | [dsh-plugin-context-trim](https://www.npmjs.com/package/dsh-plugin-context-trim) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-context-trim) | 会话注入门控：skill / tool / 提示词段落按会话裁剪 |
 | [dsh-plugin-future-session](https://www.npmjs.com/package/dsh-plugin-future-session) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-future-session) | 现实/未来会话：工具调用由继承全部上下文的未来会话代执行，主上下文只保留「一次调用+一份结论」 |
+| [dsh-plugin-agentos](https://www.npmjs.com/package/dsh-plugin-agentos) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-agentos) | Agent OS 调度网关：并发/队列/重试/优雅停机 + 混合通道智能调度 |
 
 > 本系列其余插件见 [Pasumao · dsh 插件](https://github.com/Pasumao)；觉得好用欢迎到 GitHub 点 ⭐。
 

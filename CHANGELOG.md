@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.7] - 2026-11-28
+
+- 元数据：移除 `peerDependencies` 里的 `@deepseek-ai/cordis`——源码从未 import cordis（纯客户端
+  插件，服务端半边零依赖），dsh 安装闸门也不校验 cordis peer；留着只会在全新 profile 安装时打印
+  peer 警告。
+- 兼容性复核（dsh `0.2.2-rc.5` 实测）：客户端三接缝全部仍在——`window.__ModuleLoader__.load`
+  模块加载约定、`dsh.client` manifest（`platform: 'web'` + `exports["./client"]`）、
+  `/plugins/<pkg>/client.js` 投递路由；聊天 DOM 钩子 `tableScroll` / `md-table-wide` 类名片段
+  仍在核心渲染器（`dsh-client-ui-chat` 的 AssistantMarkdown.module.css）。**代码零改动，行为不变。**
+- 文档：README / README.en 运行环境措辞更新（Desktop 桌面客户端与 dsh web 同栈通用，安装后重启
+  说明覆盖两种运行方式）；安装与手动挂载命令去掉固定 `web` profile 示例，英文互引段修正
+  dsh-notify 已移除的「system tray」描述；CHANGELOG 0.3.5 与 0.3.4 之间补空行。
+
 ## [0.3.6] - 2026-09-11
 
 - 修复：浮窗按钮防重复判定改用表格 dataset 标记，列表重排 / 父级重渲染不再误判为「已注入」或「未注入」；
@@ -10,6 +23,7 @@
 - 文档：安装节补单行 dsh plugin add 命令（原四步手动挂载降为备选）；
 - 元数据：description 补缩放/平移/复制卖点，keywords 11 → 18；
 - 新增英文版 README.en.md 与双语切换行。
+
 ## [0.3.4] - 2026-08-25
 
 - 相关插件段新增 dsh-plugin-windows-guard（Windows 环境防坑守则 skill 插件，互相引流）。
